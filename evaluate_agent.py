@@ -11,7 +11,7 @@ STANDARD_ROUTE = 'networks/two-way-single-intersection/scenario-normal.rou.xml'
 IMBALANCED_ROUTE = 'networks/two-way-single-intersection/scenario-imbalanced.rou.xml'
 HEAVY_ROUTE = 'networks/two-way-single-intersection/scenario-heavy.rou.xml'
 TIME_VARYING_ROUTE = 'networks/two-way-single-intersection/scenario-time-varying.rou.xml'
-AGENT_NAMES = ["reinforce_baseline", "ppo"]
+AGENT_NAMES = ["reinforce", "reinforce_baseline", "ppo"]
 
 environments = [STANDARD_ROUTE, IMBALANCED_ROUTE, HEAVY_ROUTE, TIME_VARYING_ROUTE]
 
@@ -58,10 +58,15 @@ def eval_agent(args):
                 elif agent_name == "greedy":
                     from agents.greedy_agent import GreedyAgent
                     agent = GreedyAgent(env)
+                elif agent_name == "reinforce":
+                    from agents.reinforce_agent import ReinforceAgent
+                    agent = ReinforceAgent(env)
+                    agent.load_state_dict(torch.load("results/reinforce/normal/seed0/best_model.pth", map_location="cpu", weights_only=True))
+                    agent.eval()
                 elif agent_name == "reinforce_baseline":
                     from agents.reinforce_baseline_agent import ReinforceBaselineAgent
                     agent = ReinforceBaselineAgent(env)
-                    agent.load_state_dict(torch.load('outputs/reinforce-baseline/backup/best_model.pth', map_location="cpu", weights_only=True))
+                    agent.load_state_dict(torch.load('results/reinforce_baseline/normal/seed0/best_model.pth', map_location="cpu", weights_only=True))
                     agent.eval()
                 elif agent_name == "ppo":
                     from agents.ppo.ppo_agent import PPOAgent
