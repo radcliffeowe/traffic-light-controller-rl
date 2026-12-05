@@ -1,0 +1,6 @@
+# Traffic Light Policy Learning
+
+## Final Models
+REINFORCE: results/reinforce/mixed_1200/seed0/best_model.pth
+REINFORCE w/ baseline: results/reinforce_baseline/normal/seed0/best_model.pth
+PPO: agents/ppo/checkpoints/ppo_policy_max.pth and agents/ppo/checkpoints/ppo_value_max.pth
