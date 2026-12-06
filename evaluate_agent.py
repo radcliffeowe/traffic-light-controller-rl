@@ -61,12 +61,12 @@ def eval_agent(args):
                 elif agent_name == "reinforce":
                     from agents.reinforce_agent import ReinforceAgent
                     agent = ReinforceAgent(env)
-                    agent.load_state_dict(torch.load("results/reinforce/normal/seed0/best_model.pth", map_location="cpu", weights_only=True))
+                    agent.load_state_dict(torch.load("results/reinforce/mixed_1200/seed0/best_model.pth", map_location="cpu", weights_only=True))
                     agent.eval()
                 elif agent_name == "reinforce_baseline":
                     from agents.reinforce_baseline_agent import ReinforceBaselineAgent
                     agent = ReinforceBaselineAgent(env)
-                    agent.load_state_dict(torch.load('results/reinforce_baseline/normal/seed0/best_model.pth', map_location="cpu", weights_only=True))
+                    agent.load_state_dict(torch.load('outputs/reinforce-baseline/best_model.pth', map_location="cpu", weights_only=True))
                     agent.eval()
                 elif agent_name == "ppo":
                     from agents.ppo.ppo_agent import PPOAgent

@@ -74,8 +74,8 @@ class PPOAgent:
         self.scheduler = LambdaLR(self.optim, lambda u: max(0.1, 1 -u / (self.num_episodes*3)))
 
     def load_agent(self):
-        self.policy_network.load_state_dict(load("./agents/ppo/checkpoints/ppo_policy_run_3.pth", map_location=self.device))
-        self.value_network.load_state_dict(load("./agents/ppo/checkpoints/ppo_value_run_3.pth", map_location=self.device))
+        self.policy_network.load_state_dict(load("./agents/ppo/checkpoints/ppo_policy_max.pth", map_location=self.device))
+        self.value_network.load_state_dict(load("./agents/ppo/checkpoints/ppo_value_max.pth", map_location=self.device))
 
     def eval_agent(self):
         self.policy_network.eval()
