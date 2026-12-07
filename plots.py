@@ -37,14 +37,14 @@ def plot_learning_curve(metrics, window=10, path="learning_curve.png"):
     axes[1, 0].plot(episode, metrics["entropy"])
     axes[1, 0].set(title="Policy entropy", xlabel="Episode")
 
-    axes[1, 1].plot(episode, metrics["clip_fraction"])
-    axes[1, 1].set(title="Clip fraction", xlabel="Episode")
+    axes[1, 1].plot(episode, metrics["value_explained_variance"])
+    axes[1, 1].set(title="Value explained variance", xlabel="Episode")
 
     fig.tight_layout()
     fig.savefig(path, dpi=150)
 
 def load_metrics(agent_name):
-    with open(f"agents/{agent_name}/results/training_results.json", "r") as f:
+    with open(f"outputs/{agent_name}/training_results.json", "r") as f:
         metrics = json.load(f)
         return metrics
 
